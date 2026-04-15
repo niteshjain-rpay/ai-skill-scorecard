@@ -33,7 +33,7 @@ export default function ContextScreen({ onSubmit }: Props) {
       <div style={{ width: '100%', maxWidth: '480px' }}>
         <div
           style={{
-            fontSize: '0.7rem',
+            fontSize: '0.8rem',
             textTransform: 'uppercase',
             letterSpacing: '0.1em',
             opacity: 0.4,

@@ -8,6 +8,10 @@
   --color-amber: #f59e0b;
 }
 
+html {
+  font-size: 112.5%; /* 18px base — all rem values scale up */
+}
+
 html,
 body {
   background-color: #0f0f1a;

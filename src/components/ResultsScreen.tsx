@@ -93,7 +93,7 @@ export default function ResultsScreen({ result, skillName, onShare, onRetake }: 
         <div style={{ marginBottom: '2rem' }}>
           <div
             style={{
-              fontSize: '0.7rem',
+              fontSize: '0.8rem',
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
               opacity: 0.4,
@@ -144,7 +144,7 @@ export default function ResultsScreen({ result, skillName, onShare, onRetake }: 
         <div style={{ marginBottom: '2rem' }}>
           <div
             style={{
-              fontSize: '0.7rem',
+              fontSize: '0.8rem',
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
               opacity: 0.4,
