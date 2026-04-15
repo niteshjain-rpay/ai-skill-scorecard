@@ -28,6 +28,11 @@ describe('saveProgress + loadProgress', () => {
     saveProgress(updated);
     expect(loadProgress()).toEqual(updated);
   });
+
+  it('returns null on corrupt JSON', () => {
+    localStorage.setItem('ai-skill-scorecard-progress', '{not valid json');
+    expect(loadProgress()).toBeNull();
+  });
 });
 
 describe('clearProgress', () => {
