@@ -1,0 +1,308 @@
+{
+  "phases": [
+    {
+      "id": "foundations",
+      "label": "Foundations",
+      "questions": [
+        {
+          "id": "problem-clarity",
+          "dimension": "Problem Clarity",
+          "question": "Is the problem clearly defined and measurable?",
+          "answers": [
+            {
+              "tier": "experimental",
+              "label": "Experimental",
+              "description": "The problem is vague; we're figuring it out as we go",
+              "score": 2,
+              "insight": "Without a clear problem definition, you can't measure success or know when to stop building."
+            },
+            {
+              "tier": "developing",
+              "label": "Developing",
+              "description": "Roughly defined, but success metrics are informal or absent",
+              "score": 6,
+              "insight": "You know what you're solving but not how to tell if you solved it. Add measurable success criteria."
+            },
+            {
+              "tier": "production",
+              "label": "Production-grade",
+              "description": "Precisely defined with measurable success criteria and baselines",
+              "score": 10,
+              "insight": "Strong foundation — a well-defined problem is the most underrated engineering asset."
+            }
+          ]
+        },
+        {
+          "id": "architecture-impact",
+          "dimension": "Architecture Impact",
+          "question": "Was system design (APIs, DB, infra) considered before building?",
+          "answers": [
+            {
+              "tier": "experimental",
+              "label": "Experimental",
+              "description": "Built directly without upfront design; decisions happened during implementation",
+              "score": 2,
+              "insight": "Ad-hoc architecture creates invisible debt. Small shortcuts become big migrations."
+            },
+            {
+              "tier": "developing",
+              "label": "Developing",
+              "description": "Some design upfront, but significant decisions were made on the fly",
+              "score": 6,
+              "insight": "Partial design is better than none — now document the decisions that weren't planned."
+            },
+            {
+              "tier": "production",
+              "label": "Production-grade",
+              "description": "Architecture was deliberated before implementation; APIs and data flows are intentional",
+              "score": 10,
+              "insight": "Architecture-first thinking compounds — every future change benefits from this foundation."
+            }
+          ]
+        },
+        {
+          "id": "reusability",
+          "dimension": "Reusability",
+          "question": "Is this a reusable component or a one-off implementation?",
+          "answers": [
+            {
+              "tier": "experimental",
+              "label": "Experimental",
+              "description": "Hardcoded for this use case; nothing can be reused by another team or feature",
+              "score": 2,
+              "insight": "One-off implementations multiply fast. The next similar feature starts from scratch."
+            },
+            {
+              "tier": "developing",
+              "label": "Developing",
+              "description": "Some parts are reusable but not intentionally designed that way",
+              "score": 6,
+              "insight": "Accidental reuse is fragile. Make the reusable parts explicit with clear interfaces."
+            },
+            {
+              "tier": "production",
+              "label": "Production-grade",
+              "description": "Designed as a reusable component with a clear interface; another team could use it today",
+              "score": 10,
+              "insight": "Reusable components are force multipliers — your investment pays dividends across the org."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "label": "Operations",
+      "questions": [
+        {
+          "id": "observability",
+          "dimension": "Observability",
+          "question": "Do you have metrics, logs, and evaluations tracking this system?",
+          "answers": [
+            {
+              "tier": "experimental",
+              "label": "Experimental",
+              "description": "No monitoring; we check logs manually when something breaks",
+              "score": 2,
+              "insight": "Blind systems fail silently. You won't know quality is drifting until users complain."
+            },
+            {
+              "tier": "developing",
+              "label": "Developing",
+              "description": "Basic logging in place; some dashboards but no LLM-specific evals",
+              "score": 6,
+              "insight": "You can see what happened but not why. Evals turn logs into learning."
+            },
+            {
+              "tier": "production",
+              "label": "Production-grade",
+              "description": "Full observability: metrics, traces, LLM evals, and alerting on quality drift",
+              "score": 10,
+              "insight": "Full observability means you catch degradation before users do. This is table stakes at scale."
+            }
+          ]
+        },
+        {
+          "id": "reliability",
+          "dimension": "Reliability & Guardrails",
+          "question": "Are there fallbacks, retries, and failure safeguards in place?",
+          "answers": [
+            {
+              "tier": "experimental",
+              "label": "Experimental",
+              "description": "No fallbacks; a model timeout or bad output breaks the whole flow",
+              "score": 2,
+              "insight": "LLMs fail non-deterministically. Without guardrails, every failure is a user incident."
+            },
+            {
+              "tier": "developing",
+              "label": "Developing",
+              "description": "Some retry logic, but no structured fallback path or output validation",
+              "score": 6,
+              "insight": "Retries help but don't cover bad outputs. Add output validation and a graceful fallback."
+            },
+            {
+              "tier": "production",
+              "label": "Production-grade",
+              "description": "Retries, output validation, fallback paths, and timeout handling are all in place",
+              "score": 10,
+              "insight": "Robust guardrails mean users rarely see your failures. That's engineering maturity."
+            }
+          ]
+        },
+        {
+          "id": "cost-efficiency",
+          "dimension": "Cost & Token Efficiency",
+          "question": "Is token usage and cost actively optimized?",
+          "answers": [
+            {
+              "tier": "experimental",
+              "label": "Experimental",
+              "description": "No awareness of token counts or costs; using whatever works",
+              "score": 2,
+              "insight": "Token costs that seem negligible today become budget problems at scale."
+            },
+            {
+              "tier": "developing",
+              "label": "Developing",
+              "description": "Aware of costs; some prompt trimming done, but no systematic optimization",
+              "score": 6,
+              "insight": "Awareness is step one. Now instrument it — you can't optimize what you don't measure."
+            },
+            {
+              "tier": "production",
+              "label": "Production-grade",
+              "description": "Token costs are tracked per call; prompt caching, output controls, and batching used where applicable",
+              "score": 10,
+              "insight": "Cost efficiency at this level means you can scale without a linear cost increase."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "label": "Scale",
+      "questions": [
+        {
+          "id": "complexity-awareness",
+          "dimension": "Complexity Awareness",
+          "question": "Has scalability (users, data, tokens) been deliberately considered?",
+          "answers": [
+            {
+              "tier": "experimental",
+              "label": "Experimental",
+              "description": "Built for current load only; no thought given to 10× or 100× growth",
+              "score": 2,
+              "insight": "Systems that aren't designed to scale rarely survive their own success."
+            },
+            {
+              "tier": "developing",
+              "label": "Developing",
+              "description": "Some scalability considered, but known bottlenecks haven't been addressed",
+              "score": 6,
+              "insight": "Known bottlenecks are good — unknown ones are dangerous. Document and prioritize them."
+            },
+            {
+              "tier": "production",
+              "label": "Production-grade",
+              "description": "Scalability requirements are explicit; architecture handles projected load with headroom",
+              "score": 10,
+              "insight": "Designed-to-scale systems let you grow without emergency rewrites."
+            }
+          ]
+        },
+        {
+          "id": "latency-ux",
+          "dimension": "Latency & UX",
+          "question": "Is response time acceptable and monitored for users?",
+          "answers": [
+            {
+              "tier": "experimental",
+              "label": "Experimental",
+              "description": "No latency targets; users sometimes wait with no feedback",
+              "score": 2,
+              "insight": "Latency without a target is UX debt. Users notice slowness before they notice quality."
+            },
+            {
+              "tier": "developing",
+              "label": "Developing",
+              "description": "Generally fast enough, but no SLOs or streaming for long responses",
+              "score": 6,
+              "insight": "\"Fast enough\" isn't a target. Define your p95 latency and track it."
+            },
+            {
+              "tier": "production",
+              "label": "Production-grade",
+              "description": "Latency SLOs defined, monitored, and streaming used where appropriate",
+              "score": 10,
+              "insight": "Measured latency with SLOs means you know immediately when something slows down."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intelligence",
+      "label": "Intelligence",
+      "questions": [
+        {
+          "id": "memory-learning",
+          "dimension": "Memory & Learning",
+          "question": "Does the system retain or reuse past knowledge?",
+          "answers": [
+            {
+              "tier": "experimental",
+              "label": "Experimental",
+              "description": "Fully stateless; every interaction starts from zero",
+              "score": 2,
+              "insight": "Your system is stateless — you're missing compounding gains from past interactions."
+            },
+            {
+              "tier": "developing",
+              "label": "Developing",
+              "description": "Some session-level memory, but nothing persists across sessions",
+              "score": 6,
+              "insight": "Session memory is a start. Long-term memory is where compounding really kicks in."
+            },
+            {
+              "tier": "production",
+              "label": "Production-grade",
+              "description": "Persistent memory or feedback loops exist; the system improves from past interactions",
+              "score": 10,
+              "insight": "A system with memory compounds — each interaction makes the next one better."
+            }
+          ]
+        },
+        {
+          "id": "compounding-value",
+          "dimension": "Compounding Value",
+          "question": "Will this make future systems faster or better to build?",
+          "answers": [
+            {
+              "tier": "experimental",
+              "label": "Experimental",
+              "description": "Isolated implementation; nothing built here helps the next AI feature",
+              "score": 2,
+              "insight": "Isolated AI features don't compound. Each new feature starts from scratch."
+            },
+            {
+              "tier": "developing",
+              "label": "Developing",
+              "description": "Some shared components or patterns, but not intentionally designed for reuse",
+              "score": 6,
+              "insight": "Accidental compounding is fragile. Make the shared layer explicit and documented."
+            },
+            {
+              "tier": "production",
+              "label": "Production-grade",
+              "description": "Builds on shared infrastructure; produces artifacts that accelerate future work",
+              "score": 10,
+              "insight": "System-level thinking means every feature you ship makes the next one cheaper and faster."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
