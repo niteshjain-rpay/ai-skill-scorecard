@@ -1,0 +1,102 @@
+<h2>App Flow & Architecture</h2>
+<p class="subtitle">Five distinct screens, fully client-side, no backend</p>
+
+<div class="section">
+  <div style="display: flex; gap: 1rem; align-items: stretch; flex-wrap: wrap;">
+
+    <!-- Screen 1 -->
+    <div style="flex: 1; min-width: 140px; background: rgba(99,102,241,0.15); border: 2px solid rgba(99,102,241,0.4); border-radius: 12px; padding: 1rem; text-align: center;">
+      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🚀</div>
+      <div class="label">Screen 1</div>
+      <h3 style="margin: 0.5rem 0;">Landing</h3>
+      <p style="font-size: 0.8rem; opacity: 0.8;">Bold hero. CTA. What this tool does in 2 sentences.</p>
+    </div>
+
+    <div style="display: flex; align-items: center; font-size: 1.5rem; opacity: 0.4;">→</div>
+
+    <!-- Screen 2 -->
+    <div style="flex: 1; min-width: 140px; background: rgba(99,102,241,0.15); border: 2px solid rgba(99,102,241,0.4); border-radius: 12px; padding: 1rem; text-align: center;">
+      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📝</div>
+      <div class="label">Screen 2</div>
+      <h3 style="margin: 0.5rem 0;">Context</h3>
+      <p style="font-size: 0.8rem; opacity: 0.8;">Skill name + 1-line description. Optional but personalises results.</p>
+    </div>
+
+    <div style="display: flex; align-items: center; font-size: 1.5rem; opacity: 0.4;">→</div>
+
+    <!-- Screen 3 -->
+    <div style="flex: 1; min-width: 140px; background: rgba(168,85,247,0.15); border: 2px solid rgba(168,85,247,0.5); border-radius: 12px; padding: 1rem; text-align: center;">
+      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">❓</div>
+      <div class="label">Screen 3 (×10)</div>
+      <h3 style="margin: 0.5rem 0;">Questions</h3>
+      <p style="font-size: 0.8rem; opacity: 0.8;">One question at a time. 3 choices each. Brief insight shown after answer.</p>
+    </div>
+
+    <div style="display: flex; align-items: center; font-size: 1.5rem; opacity: 0.4;">→</div>
+
+    <!-- Screen 4 -->
+    <div style="flex: 1; min-width: 140px; background: rgba(234,179,8,0.15); border: 2px solid rgba(234,179,8,0.4); border-radius: 12px; padding: 1rem; text-align: center;">
+      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📊</div>
+      <div class="label">Screen 4</div>
+      <h3 style="margin: 0.5rem 0;">Results</h3>
+      <p style="font-size: 0.8rem; opacity: 0.8;">Score, classification, radar chart, weak areas, recommendations.</p>
+    </div>
+
+    <div style="display: flex; align-items: center; font-size: 1.5rem; opacity: 0.4;">→</div>
+
+    <!-- Screen 5 -->
+    <div style="flex: 1; min-width: 140px; background: rgba(34,197,94,0.15); border: 2px solid rgba(34,197,94,0.4); border-radius: 12px; padding: 1rem; text-align: center;">
+      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🃏</div>
+      <div class="label">Screen 5</div>
+      <h3 style="margin: 0.5rem 0;">Share Card</h3>
+      <p style="font-size: 0.8rem; opacity: 0.8;">Branded summary card. Screenshot & share to LinkedIn.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Technical Architecture</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+    <div style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem;">
+      <div class="label">Stack</div>
+      <ul style="margin-top: 0.5rem;">
+        <li>Next.js (static export) or Vite + React</li>
+        <li>Tailwind CSS for styling</li>
+        <li>Framer Motion for transitions</li>
+        <li>Recharts or Chart.js for radar chart</li>
+      </ul>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem;">
+      <div class="label">Data & State</div>
+      <ul style="margin-top: 0.5rem;">
+        <li>Questions defined in <code>questions.json</code></li>
+        <li>Scores computed client-side</li>
+        <li>localStorage saves progress</li>
+        <li>No login, no backend, no DB</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Question Framework Refinement</h3>
+  <p>The 10 dimensions from the concept note, grouped into 4 narrative phases:</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem;">
+    <div style="background: rgba(99,102,241,0.1); border-left: 3px solid #6366f1; padding: 0.75rem; border-radius: 0 8px 8px 0;">
+      <div class="label">Phase 1 — Foundations (Q1–3)</div>
+      <p style="font-size: 0.85rem; margin-top: 0.25rem;">Problem Clarity · Architecture Impact · Reusability</p>
+    </div>
+    <div style="background: rgba(168,85,247,0.1); border-left: 3px solid #a855f7; padding: 0.75rem; border-radius: 0 8px 8px 0;">
+      <div class="label">Phase 2 — Operations (Q4–6)</div>
+      <p style="font-size: 0.85rem; margin-top: 0.25rem;">Observability · Reliability & Guardrails · Cost & Token Efficiency</p>
+    </div>
+    <div style="background: rgba(234,179,8,0.1); border-left: 3px solid #eab308; padding: 0.75rem; border-radius: 0 8px 8px 0;">
+      <div class="label">Phase 3 — Scale (Q7–8)</div>
+      <p style="font-size: 0.85rem; margin-top: 0.25rem;">Complexity Awareness · Latency & UX</p>
+    </div>
+    <div style="background: rgba(34,197,94,0.1); border-left: 3px solid #22c55e; padding: 0.75rem; border-radius: 0 8px 8px 0;">
+      <div class="label">Phase 4 — Intelligence (Q9–10)</div>
+      <p style="font-size: 0.85rem; margin-top: 0.25rem;">Memory & Learning · Compounding Value</p>
+    </div>
+  </div>
+</div>
