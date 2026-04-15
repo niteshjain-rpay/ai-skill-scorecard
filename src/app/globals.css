@@ -6,14 +6,13 @@
   --color-purple: #a855f7;
   --color-pink: #ec4899;
   --color-amber: #f59e0b;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 html,
 body {
   background-color: #0f0f1a;
   color: #ffffff;
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
